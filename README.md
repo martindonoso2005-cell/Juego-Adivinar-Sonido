@@ -6,6 +6,16 @@
 
 ---
 
+## Objetivos
+- Usar el **sonido como interfaz activa**: el audio es la información con la que se toma cada decisión, no un acompañamiento.
+- Diseñar un juego educativo de **entrenamiento auditivo** para reconocer sonidos de animales.
+- Dar retroalimentación inmediata ante cada acierto o error y mostrar el puntaje final.
+
+## Público y contexto de uso
+Niños en edad preescolar y de primeros años de básica, solos o acompañados por un adulto o educador, en un computador o tablet en la casa o en la sala de clases. Las imágenes grandes y los botones simples permiten jugar sin saber leer bien.
+
+---
+
 ## 1. Concepto Pedagógico y Mecánica de Interacción
 La aplicación consiste en una experiencia educativa e interactiva diseñada para el entrenamiento auditivo y la asociación de estímulos acústicos. A diferencia de interfaces con sonido pasivo o música de fondo, en este juego el audio actúa como interfaz activa principal de toma de decisiones.
 
@@ -16,7 +26,7 @@ La aplicación consiste en una experiencia educativa e interactiva diseñada par
 ---
 
 ## 2. Banco de Sonidos y Edición de Audio
-El proyecto integra 7 registros de audio de animales recortados y procesados individualmente para su interacción web:
+El proyecto integra 8 registros de audio de animales recortados y procesados individualmente para su interacción web:
 
 | Archivo | Elemento Representado | Formato |
 | :--- | :--- | :--- |
@@ -53,3 +63,34 @@ El proyecto integra 7 registros de audio de animales recortados y procesados ind
     │
     ▼
 [ Sistema pasa al siguiente estímulo sonoro ]
+```
+
+---
+
+## Proceso
+1. **Banco de sonidos:** se eligieron 8 animales reconocibles y se recortaron y normalizaron sus audios (sección 2).
+2. **Dos modos:** primero **Explorar** (se ve el animal y se escucha su sonido, para aprender) y después **Adivinar** (se escucha el sonido y hay que elegir el animal), para que el niño no llegue a la prueba sin haber escuchado los sonidos.
+3. **Flujo del juego:** se definió en el diagrama de la sección 3 y se implementó en `index.html`.
+4. **Ajustes de publicación:** se corrigió el nombre del archivo principal (`index.html.html`), que impedía abrir la página en GitHub Pages, y se ajustó la página con el estilo retro común del portafolio.
+
+![Modo Explorar del juego](docs/interfaz.jpg)
+
+## Tecnologías
+- **HTML, CSS y JavaScript** sin librerías externas.
+- Elemento de **audio HTML5** para reproducir los sonidos.
+- Tipografía *Press Start 2P* (Google Fonts) y publicación con **GitHub Pages**.
+
+## Cómo usarlo
+1. Abre el [juego publicado](https://martindonoso2005-cell.github.io/Juego-Adivinar-Sonido/).
+2. En **Explorar**, toca la imagen o **Sonar** para escuchar a cada animal, y usa **Atrás** / **Sig.** para recorrerlos.
+3. En **Adivinar**, escucha el sonido y elige el animal correcto. Al final aparece el puntaje.
+
+En local, descarga el repositorio y abre `index.html` (o usa `python -m http.server 8000` si el navegador bloquea los audios).
+
+## Estructura del repositorio
+```text
+├── index.html   # Juego completo (estructura, estilos y lógica)
+├── *.wav        # 8 sonidos de animales
+├── docs/        # Captura de la interfaz
+└── README.md
+```
